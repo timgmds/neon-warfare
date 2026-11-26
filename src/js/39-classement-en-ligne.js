@@ -232,7 +232,7 @@ const Online = {
     if (!c || Date.now() - c.t > 30000) box.innerHTML = '<div class="note lbwait">Chargement…</div>';
     let L;
     try { L = c && Date.now() - c.t <= 30000 ? c.L : await this.top(day); } catch (e) {
-      if (this.day === day) box.innerHTML = '<div class="note lbwait">Classement inaccessible : vérifiez votre connexion. Certaines pages (comme les aperçus intégrés) bloquent les connexions : jouez alors sur <b>timgmds.github.io/neon-warfare</b>.</div>';
+      if (this.day === day) box.innerHTML = '<div class="note lbwait">Classement inaccessible : vérifiez votre connexion. Certaines pages (comme certains aperçus intégrés) bloquent les connexions : jouez alors sur <b>timgmds.github.io/neon-warfare</b>.</div>';
       return;
     }
     if (this.day !== day || !UI.stack.includes('ov-lb')) return;

@@ -51,7 +51,7 @@ const Net = {
   // un lien = une connexion WebRTC ; p = numéro du joueur à l'autre bout (côté hôte), 0 = l'hôte (côté invité)
   get connected() { return this.links.some(l => l.open); },
   supported() { return typeof RTCPeerConnection !== 'undefined' && typeof WebSocket !== 'undefined' && !this.sandboxed(); },
-  // aperçus intégrés (iframe) : les connexions directes y sont bloquées
+  // aperçus intégrés dans une iframe isolée : les connexions directes y sont bloquées
   sandboxed() { try { return window.top !== window.self && window.origin === 'null'; } catch (e) { return true; } },
   setStatus(s, err = false) { this.status = s; this.err = err; if (UI.top() === 'ov-mp') UI.renderMP(); },
   later(fn, ms, every) { const id = every ? setInterval(fn, ms) : setTimeout(fn, ms); this.timers.push([id, every]); return id; },

@@ -4869,7 +4869,7 @@ const Net = {
   // un lien = une connexion WebRTC ; p = numéro du joueur à l'autre bout (côté hôte), 0 = l'hôte (côté invité)
   get connected() { return this.links.some(l => l.open); },
   supported() { return typeof RTCPeerConnection !== 'undefined' && typeof WebSocket !== 'undefined' && !this.sandboxed(); },
-  // aperçus intégrés (iframe) : les connexions directes y sont bloquées
+  // aperçus intégrés dans une iframe isolée : les connexions directes y sont bloquées
   sandboxed() { try { return window.top !== window.self && window.origin === 'null'; } catch (e) { return true; } },
   setStatus(s, err = false) { this.status = s; this.err = err; if (UI.top() === 'ov-mp') UI.renderMP(); },
   later(fn, ms, every) { const id = every ? setInterval(fn, ms) : setTimeout(fn, ms); this.timers.push([id, every]); return id; },
@@ -9111,7 +9111,7 @@ const Online = {
     if (!c || Date.now() - c.t > 30000) box.innerHTML = '<div class="note lbwait">Chargement…</div>';
     let L;
     try { L = c && Date.now() - c.t <= 30000 ? c.L : await this.top(day); } catch (e) {
-      if (this.day === day) box.innerHTML = '<div class="note lbwait">Classement inaccessible : vérifiez votre connexion. Certaines pages (comme les aperçus intégrés) bloquent les connexions : jouez alors sur <b>timgmds.github.io/neon-warfare</b>.</div>';
+      if (this.day === day) box.innerHTML = '<div class="note lbwait">Classement inaccessible : vérifiez votre connexion. Certaines pages (comme certains aperçus intégrés) bloquent les connexions : jouez alors sur <b>timgmds.github.io/neon-warfare</b>.</div>';
       return;
     }
     if (this.day !== day || !UI.stack.includes('ov-lb')) return;
@@ -11274,9 +11274,7 @@ function boot() {
   };
 }
 // si le jeu est affiché dans un visualiseur qui recharge la page à chaud, on sauvegarde avant (entre deux vagues)
-const hot = false;
-if (hot && hot.snapshot) hot.snapshot(() => { try { if (G && !G.over && G.phase === 'prep') SaveSys.save(); } catch (e) { /* ignore */ } return {}; });
-if (hot && hot.ready) hot.ready(boot); else boot();
+boot();
 </script>
 </body>
 </html>

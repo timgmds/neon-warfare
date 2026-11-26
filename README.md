@@ -51,7 +51,7 @@ manuelle** échange deux codes par copier-coller, sans aucun serveur (une invita
 | **Coopération** | une seule carte, une intégrité commune, **chacun ses crédits, son plasma et son abyssite** (chaque boss en donne à tous) ; chacun apporte **sa doctrine** (choisie dans le salon : celles de l'équipe s'additionnent, une doctrine en double ne compte qu'une fois) et **son Héritage** (ses crédits de départ ; pour l'équipe, le meilleur rang de chacun, nanites et plans additionnés) ; nanites, compétences, plans et capacités partagés, protocoles à tour de rôle. Ennemis plus résistants selon le nombre de joueurs. Toutes les machines calculent la même partie en *lockstep* (l'hôte fixe l'ordre des actions de chacun ; une tourelle demandée s'affiche aussitôt en fantôme en attendant) et se resynchronisent toutes seules en cas d'écart ; un joueur qui part laisse ses tourelles. |
 
 Tous les joueurs doivent avoir la même version du fichier. Le multijoueur ne fonctionne pas dans un
-aperçu intégré (iframe) : ouvrez le fichier directement dans Chrome, Edge ou Firefox, ou servez-le
+aperçu intégré dans une autre page : ouvrez le fichier directement dans Chrome, Edge ou Firefox, ou servez-le
 en ligne (GitHub Pages : `index.html` redirige vers le jeu).
 
 ## Contenu
@@ -161,7 +161,7 @@ reste invisible dans le jeu. Pour utiliser un autre projet :
 Chaque score est un document `daily/{date}/scores/{id}` : pseudo, vague, éliminations, version, doctrine, heure du
 serveur et **replay de la partie**, que tout le monde peut regarder depuis le classement. Un jeu web ne peut pas prouver
 un score à lui seul : le replay public est le garde-fou contre la triche. Le classement ne fonctionne pas dans
-un aperçu intégré (requêtes externes bloquées), seulement depuis le fichier local ou GitHub Pages.
+les aperçus intégrés (requêtes externes bloquées), seulement depuis le fichier local ou GitHub Pages.
 
 ## Outils de développement
 

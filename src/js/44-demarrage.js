@@ -32,6 +32,4 @@ function boot() {
   };
 }
 // si le jeu est affiché dans un visualiseur qui recharge la page à chaud, on sauvegarde avant (entre deux vagues)
-const hot = false;
-if (hot && hot.snapshot) hot.snapshot(() => { try { if (G && !G.over && G.phase === 'prep') SaveSys.save(); } catch (e) { /* ignore */ } return {}; });
-if (hot && hot.ready) hot.ready(boot); else boot();
+boot();
